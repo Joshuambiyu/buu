@@ -22,7 +22,7 @@ router.post('/api/auth/signup', [
     validateRequest,
     async(req: Request, res: Response)=> {    //typo
         
-        const { email, password }=req.body;
+        const { email, password, name }=req.body;
 
         const existingUser =await User.findOne({ email });
 
@@ -30,7 +30,7 @@ router.post('/api/auth/signup', [
             throw new BadRequestError('Email in use');
         }
 
-        const user=User.build({email, password});
+        const user=User.build({email, password, name});
         await user.save();
 
         const userJwt=jwt.sign(

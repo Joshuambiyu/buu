@@ -6,7 +6,7 @@ import cookieSession from 'cookie-session';
 
 import { errorHandler, NotFoundError } from '@selmathistckt/common';
 
-import { currentUserRouter } from './routes/current-user';
+import { currentUserRouter } from './routes/session';
 import { signinRouter } from './routes/signin';
 import { signoutRouter } from './routes/signout';
 import { signupRouter } from './routes/signup';
