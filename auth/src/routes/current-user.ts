@@ -12,7 +12,7 @@ interface CustomSessionData {
 
 const router = express.Router();
 
-router.get('/api/auth/currentuser', currentUser, (req, res)=> {
+router.get('/api/auth/session', currentUser, (req, res)=> {
     res.send( {currentUser: req.currentUser || null}); 
   
 });
