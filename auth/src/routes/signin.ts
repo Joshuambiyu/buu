@@ -23,12 +23,10 @@ router.post('/api/auth/signin',
         if(!existingUser){
             throw new BadRequestError('Invalid credentials');
         }
-        
-        const passwordsMatch = await Password.compare(
-            existingUser.password,
-            password
-        );
 
+        // Use optional chaining to safely check the password
+        const passwordsMatch = existingUser.password ? await Password.compare(existingUser.password, password) : false
+        
         if(!passwordsMatch){
             throw new BadRequestError('Invalid Credentials')
         }

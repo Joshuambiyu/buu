@@ -8,13 +8,14 @@ enum UserRole {
 
 interface UserAttrs {
   email: string;
-  password: string;
+  password?: string;
   role?: UserRole;
   isTwoFactorEnabled?: boolean;
   twoFactorConfirmation?: mongoose.Schema.Types.ObjectId;
   name?: string;
   emailVerified?: Date;
   image?: string;
+  accounts?: AccountAttrs[];
 }
 
 interface UserModel extends mongoose.Model<UserDoc> {
@@ -23,7 +24,7 @@ interface UserModel extends mongoose.Model<UserDoc> {
 
 interface UserDoc extends mongoose.Document {
   email: string;
-  password: string;
+  password?: string;
   role: UserRole;
   isTwoFactorEnabled: boolean;
   twoFactorConfirmation?: mongoose.Schema.Types.ObjectId;
@@ -41,7 +42,7 @@ const userSchema = new mongoose.Schema({
   },
   password: {
     type: String,
-    required: true,
+    // required: true,
   },
   role: {
     type: String,

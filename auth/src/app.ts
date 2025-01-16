@@ -10,6 +10,7 @@ import { currentUserRouter } from './routes/session';
 import { signinRouter } from './routes/signin';
 import { signoutRouter } from './routes/signout';
 import { signupRouter } from './routes/signup';
+import { oauthCallbackRouter } from './routes/oauthCallback';
 
 const app = express();
 app.set('trust proxy', true);
@@ -25,6 +26,7 @@ app.use(currentUserRouter);
 app.use(signinRouter);
 app.use(signoutRouter);
 app.use(signupRouter);
+app.use(oauthCallbackRouter);
 
 app.all('*', async (req, res) => {
   throw new NotFoundError();
