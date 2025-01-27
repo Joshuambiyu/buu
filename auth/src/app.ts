@@ -3,6 +3,7 @@ import 'express-async-errors';
 
 import { json } from 'body-parser';
 import cookieSession from 'cookie-session';
+import cors from 'cors'; // Import the cors package
 
 import { errorHandler, NotFoundError } from '@selmathistckt/common';
 
@@ -21,6 +22,13 @@ app.use(
     secure: process.env.NODE_ENV !== 'test',
   })
 );
+const corsOptions = {
+  origin: '*', // Replace with the URL of your frontend (e.g., Next.js app)
+  credentials: true,  // Allow cookies to be sent with the request
+};
+
+// Use the cors middleware to accept requests from anywhere
+app.use(cors(corsOptions));
 
 app.use(currentUserRouter);
 app.use(signinRouter);

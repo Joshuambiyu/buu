@@ -1,3 +1,4 @@
+
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -17,6 +18,14 @@ spec:
                 name: auth-srv
                 port:
                   number: 3000
+          - path: /api/auth-fastapi/?(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: auth-fastapi-srv
+                port:
+                  number: 3000
+            
           - path: /?(.*)
             pathType: ImplementationSpecific
             backend:
