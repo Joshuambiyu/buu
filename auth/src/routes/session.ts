@@ -13,6 +13,8 @@ interface CustomSessionData {
 const router = express.Router();
 
 router.get('/api/auth/session', currentUser, (req, res)=> {
+    console.log('Headers:', req.headers);
+    console.log(req.currentUser)
     res.send( {currentUser: req.currentUser || null}); 
   
 });
